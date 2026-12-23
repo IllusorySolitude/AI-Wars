@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What broke?</title>
+<meta name="claude:search" content="What broke? is a comic mystery game. You see a collapsed wedding cake and three clues, question four witnesses in your own words, and name the cause before ten questions run out. Claude plays the witnesses and two of them lie. Raspberry and buttercream illustrated scene with portraits. Also a detective game, whodunnit or interrogation game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:light;--wine:#6d1031;--rasp:#a51d49;--cream:#fff1d3;--paper:#fffaf0;--ink:#36101d;--mint:#0c6b60;--pink:#f6bdb9;--soft:#7a4656}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
+p{margin:0}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:0;border-radius:8px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+[hidden]{display:none!important}
+
+.top{background:var(--wine);color:var(--cream);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.scene{position:relative;background:var(--rasp)}
+.scene svg{display:block;width:100%;height:100%;min-height:250px}
+.brief{padding:clamp(22px,3vw,44px);display:grid;gap:16px;align-content:center}
+.brief ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:c}
+.brief li{counter-increment:c;padding-left:42px;position:relative;font-size:15px}
+.brief li::before{content:counter(c);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--cream);color:var(--wine);font-weight:700;display:grid;place-items:center}
+.brief b{display:block;font-size:17px}
+
+.part{transform-box:view-box}
+.replay .part{animation:var(--fall) 4.6s cubic-bezier(.5,0,.8,.6) both}
+.t4{transform-origin:570px 264px;transform:scale(1.16,.3)}
+@keyframes f4{0%,48%{transform:none}62%,100%{transform:scale(1.16,.3)}}
+.t5{transform-origin:570px 202px;transform:translate(-205px,266px) rotate(-98deg)}
+@keyframes f5{0%,48%{transform:none}62%{transform:translate(0,29px)}100%{transform:translate(-205px,266px) rotate(-98deg)}}
+.t6{transform-origin:570px 164px;transform:translate(-318px,322px) rotate(-168deg)}
+@keyframes f6{0%,48%{transform:none}62%{transform:translate(0,29px)}100%{transform:translate(-318px,322px) rotate(-168deg)}}
+.t7{transform-origin:570px 130px;transform:translate(-432px,364px) rotate(-196deg)}
+@keyframes f7{0%,48%{transform:none}62%{transform:translate(0,29px)}100%{transform:translate(-432px,364px) rotate(-196deg)}}
+.sticks{opacity:0}.replay .sticks{animation:peek 4.6s both}
+@keyframes peek{0%{opacity:0}12%,56%{opacity:1}66%,100%{opacity:0}}
+.replay .mess{animation:late 4.6s both}
+@keyframes late{0%,80%{opacity:0}100%{opacity:1}}
+
+.count{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.pips{display:flex;gap:6px;align-items:center;font-weight:700}
+.pips i{width:16px;height:16px;border-radius:50%;background:var(--rasp)}.pips i.used{background:none;border:2px solid #c99aa0}
+.pips span{margin-left:6px}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cast button{background:var(--pink);padding:0;overflow:hidden;text-align:left;display:grid;border-radius:12px 12px 0 0}
+.cast svg{display:block;width:100%;height:auto}
+.cast span{padding:10px 14px 12px;background:var(--paper);display:block;line-height:1.25}
+.cast b{display:block;font-size:17px}
+.cast [aria-pressed=true]{background:var(--mint)}.cast [aria-pressed=true] span{background:var(--mint);color:#fff}
+.room{background:var(--paper);border-top:6px solid var(--mint);padding:clamp(16px,2.5vw,28px);border-radius:0 0 12px 12px}
+.log{display:grid;gap:10px;max-height:380px;overflow-y:auto;margin-bottom:16px}
+.log p{padding:10px 14px;border-radius:12px;max-width:min(85%,62ch);justify-self:start;background:var(--pink);overflow-wrap:anywhere}
+.log .me{justify-self:end;background:var(--wine);color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{background:none;border:1.5px solid var(--soft);padding:6px 14px;font-size:15px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+textarea{width:100%;min-height:56px;resize:vertical;border:2px solid var(--soft);border-radius:8px;background:#fff;padding:10px 12px;font-size:16px}
+.go{background:var(--rasp);color:#fff;font-weight:700;padding:10px 24px}.go:disabled{background:#c9a9ae;color:#40202b;cursor:not-allowed}
+.note{margin-top:10px;font-size:15px;color:var(--soft)}.note.bad{color:#a3170f;font-weight:600}
+
+.verdict{background:var(--pink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:20px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;font-size:18px;padding:0;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1.5px solid #d98e92;align-items:center}
+.row label,.liar{display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 0;cursor:pointer}
+.row.out label{text-decoration:line-through;opacity:.62}
+.row button{background:none;text-decoration:underline;font-size:15px;padding:0 4px 0 12px}
+input{width:20px;height:20px;accent-color:var(--rasp);flex:none}
+.liar{border-top:1.5px solid #d98e92}
+.close{margin-top:20px;width:100%}
+
+.end{background:var(--mint);color:#fff}
+.end .cols{align-items:start}.score{font:400 clamp(76px,12vw,132px)/.9 "Rozha One",Georgia,serif}
+.end ol,.end ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.end dl{margin:16px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px 20px}.end dd{margin:0;font-weight:700;text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.acts button{background:var(--cream);color:var(--ink);font-weight:700;padding:10px 20px}
+.stack>*+*{margin-top:14px}
+@media(max-width:820px){.top,.cols{grid-template-columns:minmax(0,1fr)}.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.ask{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.replay .part,.replay .sticks,.replay .mess{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="scene" id="scene"></div>
+  <div class="brief">
+    <h1>What broke?</h1>
+    <p id="intro"></p>
+    <ol id="clues"></ol>
+  </div>
+</header>
+
+<main>
+<section class="band end" id="end" tabindex="-1" hidden><div class="in">
+  <h2 id="endTitle"></h2>
+  <div class="cols">
+    <div class="stack">
+      <p id="endWhy"></p><p id="endTruth"></p>
+      <h3>How you could have known</h3><ol id="endTrail"></ol>
+    </div>
+    <div>
+      <div class="score" id="endScore"></div><p>out of 100</p>
+      <dl id="endParts"></dl>
+      <ul id="endCast"></ul>
+    </div>
+  </div>
+  <div class="acts"><button id="replay">Watch it fall</button><button id="copy">Copy case report</button><button id="again">Start the case over</button></div>
+  <p id="copyNote" role="status"></p>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="count"><h2>Question the witnesses</h2><div class="pips" id="pips"></div></div>
+  <p style="margin:-8px 0 18px">Two of the four are lying about something. The clues above are always true.</p>
+  <div class="cast" id="cast"></div>
+  <div class="room">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="form">
+      <textarea id="question" aria-label="Your question" rows="2"></textarea>
+      <button class="go" id="askBtn">Ask</button>
+    </form>
+    <p class="note" id="note" role="status"></p>
+  </div>
+</div></section>
+
+<section class="band verdict" id="verdict"><div class="in">
+  <h2>Close the case</h2>
+  <p style="margin-top:8px">You get one verdict. Rule theories out as you go.</p>
+  <form id="accuse"><div class="cols">
+    <fieldset><legend>What brought it down?</legend><div id="theories"></div></fieldset>
+    <fieldset><legend>Which two lied?</legend><div id="liars"></div><button class="go close" id="closeBtn">Give my verdict</button></fieldset>
+  </div></form>
+</div></section>
+</main>
+
+<script src="cases/wedding-cake.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
